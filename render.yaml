@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: signminutes
+    runtime: node
+    plan: free
+    buildCommand: npm install --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SIGN_SPEAK_API_KEY
+        sync: false
